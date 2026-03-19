@@ -1,0 +1,4 @@
+# Phase 4: AI inference (Cellpose-SAM, tissue classifier)
+# Runs in Docker - portable to Windows, Mac, Linux
+cellpose
+opencv-python-headless

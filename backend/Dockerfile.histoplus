@@ -1,0 +1,33 @@
+# Optional: NGP backend with HistoPLUS (CPU, no xformers).
+# Build: docker build -f Dockerfile.histoplus -t ngp-backend-histoplus .
+# Use python 3.10 for HistoPLUS compatibility.
+FROM python:3.10-slim
+
+RUN apt-get update && apt-get install -y \
+    libvips-dev libopenslide-dev openslide-tools \
+    libspatialite-dev curl build-essential git \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY requirements.txt requirements-3d.txt requirements-ai.txt requirements-histoplus.txt ./
+# CPU torch first
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+RUN pip install --no-cache-dir -r requirements.txt && \
+    pip install --no-cache-dir -r requirements-3d.txt && \
+    pip install --no-cache-dir -r requirements-ai.txt && \
+    pip install --no-cache-dir timm==1.0.8 openslide-python Pillow numpy scikit-image opencv-python-headless huggingface-hub loguru shapely
+
+# Install histoplus from git then patch ops.py (no xformers)
+RUN pip install --no-cache-dir "git+https://github.com/owkin/histoplus.git" || true
+# If install fails (e.g. deps), clone and install without xformers
+RUN python -c "import histoplus" 2>/dev/null || \
+    (git clone --depth 1 https://github.com/owkin/histoplus.git /tmp/histoplus && \
+     pip install --no-cache-dir /tmp/histoplus --no-deps && \
+     rm -rf /tmp/histoplus)
+
+COPY . .
+# Overwrite installed histoplus ops.py with our patch
+RUN PKG=$(python -c "import histoplus; print(histoplus.__path__[0])") && \
+    cp histoplus/helpers/nn/ops.py "$PKG/helpers/nn/ops.py" 2>/dev/null || true
+
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]

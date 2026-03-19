@@ -1,0 +1,40 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_PATH=/data/ngp.db
+      - SLIDE_STORAGE_PATH=/data
+      - ALLOWED_ORIGINS=http://localhost:3000
+      # HistoPLUS weights are downloaded via Hugging Face Hub.
+      # Set this in your local `.env` (DO NOT commit tokens).
+      - HUGGING_FACE_HUB_TOKEN=${HUGGING_FACE_HUB_TOKEN}
+      # Cache HF downloads in the shared app volume for faster restarts.
+      - HF_HOME=/data/hf
+      - HISTOPLUS_WEIGHTS_DIR=/weights/histoplus
+    volumes:
+      - app_data:/data
+      - ./backend/app:/app/app
+      # Optional: use locally downloaded HistoPLUS weights to avoid HF auth/download
+      - /Users/harieshramanathanmanickam/histoplus_model:/weights/histoplus:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    volumes:
+      - ./frontend/src:/app/src
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  app_data:

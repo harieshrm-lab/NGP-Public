@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Playful Kanban — No Persistence</title>
+  <link rel="stylesheet" href="kanban-style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Playful Kanban</h1>
+    <div class="controls">
+      <button id="addTaskBtn" class="btn primary">+ Add Task</button>
+      <button id="resetBtn" class="btn">Reset Board</button>
+    </div>
+  </header>
+
+  <main class="board" id="board">
+    <section class="column" data-status="backlog">
+      <h2>Backlog</h2>
+      <div class="column-sub">Ideas & planned actions</div>
+      <div class="list" id="backlog" ondragover="allowDrop(event)"></div>
+    </section>
+
+    <section class="column" data-status="inprogress">
+      <h2>In Progress</h2>
+      <div class="column-sub">Work you're doing now</div>
+      <div class="list" id="inprogress" ondragover="allowDrop(event)"></div>
+    </section>
+
+    <section class="column" data-status="completed">
+      <h2>Completed</h2>
+      <div class="column-sub">All done 🎉</div>
+      <div class="list" id="completed" ondragover="allowDrop(event)"></div>
+    </section>
+  </main>
+
+  <!-- Add Task Modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <header>
+        <h3 id="modalTitle">New Task</h3>
+        <button id="closeModal" class="btn small">✕</button>
+      </header>
+      <form id="taskForm">
+        <label>Title
+          <input id="taskTitle" required maxlength="80" />
+        </label>
+        <label>Details
+          <textarea id="taskDetails" rows="4" maxlength="800"></textarea>
+        </label>
+        <label>Deadline
+          <input id="taskDeadline" type="date" />
+        </label>
+        <label>Status
+          <select id="taskStatus">
+            <option value="backlog">Backlog</option>
+            <option value="inprogress">In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Create</button>
+          <button type="button" id="cancelCreate" class="btn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <canvas id="confetti"></canvas>
+
+  <script src="kanban-script.js"></script>
+</body>
+</html>
+

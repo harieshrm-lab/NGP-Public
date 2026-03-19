@@ -1,0 +1,9 @@
+# Optional: Local 3D reconstruction (Phase 3)
+# Install with: pip install -r requirements-3d.txt
+# Requires ~2GB disk for PyTorch + model weights
+torch
+torchvision
+transformers
+accelerate
+rembg
+huggingface_hub

@@ -1,0 +1,117 @@
+. :root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --muted:#9aa4b2;
+  --accent:#7c3aed;
+  --accent-2:#06b6d4;
+  --glass: rgba(255,255,255,0.04);
+  --card-glow: 0 6px 30px rgba(124,58,237,0.14);
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+  background:
+    radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.12), transparent 8%),
+    linear-gradient(180deg,#071021 0%, #081424 60%);
+  color:#e6eef6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:18px;
+}
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
+}
+.topbar h1{
+  margin:0;
+  font-size:20px;
+  letter-spacing:0.6px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.controls{display:flex;gap:8px}
+.btn{
+  background:var(--glass);
+  border:1px solid rgba(255,255,255,0.04);
+  color:var(--muted);
+  padding:8px 12px;
+  border-radius:10px;
+  cursor:pointer;
+  transition:transform .12s ease, box-shadow .12s ease, color .12s;
+}
+.btn:hover{transform:translateY(-3px); color:#fff}
+.btn.primary{
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  color:white;
+  box-shadow:var(--card-glow);
+  border:none;
+}
+.btn.small{padding:6px 8px; font-size:13px}
+
+.board{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:18px;
+}
+.column{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:var(--radius);
+  padding:14px;
+  min-height:60vh;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+  border:1px solid rgba(255,255,255,0.03);
+}
+.column h2{margin:0 0 6px 0; font-size:16px}
+.column-sub{font-size:12px; color:var(--muted); margin-bottom:10px}
+.list{display:flex; flex-direction:column; gap:12px; min-height:200px}
+.card{
+  background:linear-gradient(180deg,#071021 0%, #0b1220 100%);
+  padding:12px;
+  border-radius:12px;
+  box-shadow: 0 6px 20px rgba(2,6,23,0.5);
+  border:1px solid rgba(255,255,255,0.03);
+  cursor:grab;
+  transition:transform .12s ease, box-shadow .12s ease;
+  position:relative;
+}
+.card:active{cursor:grabbing}
+.card.dragging{opacity:0.7; transform:scale(.98)}
+.card h4{margin:0 0 6px 0; font-size:14px}
+.card p{margin:0; font-size:13px; color:#b9c6d6}
+.meta{margin-top:8px; display:flex; gap:8px; align-items:center; font-size:12px; color:var(--muted)}
+.pill{background:rgba(255,255,255,0.03); padding:4px 8px; border-radius:999px; color:var(--muted)}
+.deadline{color:#ffd6d6}
+.card .actions{position:absolute; right:10px; top:10px; display:flex; gap:6px}
+.icon-btn{background:transparent;border:none;color:var(--muted);cursor:pointer;padding:6px;border-radius:8px}
+.icon-btn:hover{background:rgba(255,255,255,0.02); color:#fff}
+
+/* modal */
+.modal{position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(2,6,23,0.5); z-index:50}
+.hidden{display:none}
+.modal-card{background:linear-gradient(180deg,#071226,#081424); padding:18px; border-radius:12px; width:420px; border:1px solid rgba(255,255,255,0.04)}
+.modal-card header{display:flex; justify-content:space-between; align-items:center; margin-bottom:12px}
+.modal-card label{display:block; margin-bottom:8px; color:var(--muted); font-size:13px}
+.modal-card input, .modal-card textarea, .modal-card select{
+  width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.03); background:transparent; color:#e6eef6;
+}
+.form-actions{display:flex; gap:8px; justify-content:flex-end; margin-top:8px}
+
+/* subtle drop highlight */
+.list.over{outline:3px dashed rgba(124,58,237,0.12); padding:10px; border-radius:10px}
+
+/* responsive */
+@media (max-width:900px){
+  .board{grid-template-columns:1fr; padding-bottom:80px}
+}
+
+/* confetti canvas */
+#confetti{position:fixed; inset:0; pointer-events:none; z-index:60}
+
