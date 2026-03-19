@@ -4,6 +4,7 @@ frontend/node_modules/
 
 # Build outputs
 frontend/dist/
+frontend/tsconfig.tsbuildinfo
 dist/
 
 # Python
@@ -27,6 +28,7 @@ env/
 .vscode/
 *.swp
 *.swo
+.cursorrules
 
 # OS
 .DS_Store

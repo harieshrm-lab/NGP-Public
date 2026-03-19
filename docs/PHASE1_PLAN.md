@@ -193,7 +193,6 @@ ngp/
 │               ├── ScaleBar.tsx
 │               └── SlideInfo.tsx
 └── docs/
-    ├── context_snapshot.md
     └── PHASE1_PLAN.md
 ```
 

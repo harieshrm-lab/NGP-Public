@@ -241,7 +241,7 @@ Navigate to any case. You now see:
 ## PHASE 4: AI MODELS
 ### *Run AI analysis on slides, see results overlaid*
 
-**Current implementation (2026-02-23):** Run from **Annotation Panel** (Run / ⋯ per annotation) or **right-click/double-click** on a polygon → Run Algos menu (Cellpose-SAM, Watershed, Voronoi). No top-level Run AI button. Predictions are created as **pending** and only run when user clicks **Start**. Cancel via **Stop** in modal. See `docs/context_snapshot.md` §10 and `docs/04_PHASE4_AI_MODELS.md`.
+**Current implementation:** Run from **Annotation Panel** (Run / ⋯ per annotation) or **right-click/double-click** on a polygon → Run Algos menu (Cellpose-SAM, Watershed, Voronoi). No top-level Run AI button. Predictions are created as **pending** and only run when user clicks **Start**. Cancel via **Stop** in modal. See `docs/04_PHASE4_AI_MODELS.md`.
 
 ### What You Will See When Done
 

@@ -1,5 +1,14 @@
 # Security
 
+## Repository Audit (Public Release)
+
+This repository has been audited for public release:
+
+- **No API keys or tokens** — All secrets use environment variables (`.env`, gitignored)
+- **No user-specific paths** — No hardcoded `/Users/...` or machine-specific paths
+- **No internal tooling** — Cursor rules, Kanban side project, and internal scripts removed
+- **Sensitive files excluded** — `.env`, `node_modules`, build outputs in `.gitignore`
+
 ## API Keys and Tokens
 
 **Never commit API keys, tokens, or secrets to this repository.**

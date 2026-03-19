@@ -41,15 +41,3 @@ A sample .jp2 file is at `samples/samplewsi.jp2`. Use it to test the upload flow
 
 - Swagger docs: http://localhost:8000/docs
 - Health: http://localhost:8000/health
-
-## Push Protocol (Never Miss a Push)
-
-To automatically push to GitHub every day you make progress:
-
-```bash
-./scripts/setup-daily-push.sh   # One-time setup
-```
-
-Runs at 6 PM and 11 PM daily. Or run manually: `./scripts/daily-push.sh`
-
-See [docs/PUSH_PROTOCOL.md](docs/PUSH_PROTOCOL.md) for details.
