@@ -16,8 +16,8 @@ services:
     volumes:
       - app_data:/data
       - ./backend/app:/app/app
-      # Optional: use locally downloaded HistoPLUS weights to avoid HF auth/download
-      - /Users/harieshramanathanmanickam/histoplus_model:/weights/histoplus:ro
+      # Optional: mount locally downloaded HistoPLUS weights to avoid HF auth/download
+      # Uncomment and set path: - /path/to/your/histoplus_model:/weights/histoplus:ro
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
       interval: 10s

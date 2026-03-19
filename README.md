@@ -1,11 +1,15 @@
 # NGP — Nex Gen Pathology Platform
 
-Phase 1: Foundation — Upload .jp2 slides, manage cases, view WSIs with smooth zoom.
+Open-source digital pathology platform: whole slide imaging, AI cell analysis (HistoPLUS, GigaTIME), and annotations.
 
 ## Quick Start
 
 ```bash
-# Start both backend and frontend
+# 1. Create .env from example (required for model weights)
+cp .env.example .env
+# Edit .env: set HUGGING_FACE_HUB_TOKEN (get one at https://huggingface.co/settings/tokens)
+
+# 2. Start backend and frontend
 docker-compose up --build
 
 # Open http://localhost:3000
